@@ -1,18 +1,17 @@
 
 import sys
 import cv2
-import numpy as np
 import csv
 import os
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, 
                              QHBoxLayout, QGridLayout, QPushButton, QLabel, 
                              QFileDialog, QGraphicsView, QGraphicsScene, QGraphicsPixmapItem, 
                              QFrame, QMessageBox, QProgressBar, QDialog, QSlider)
-from PyQt6.QtCore import Qt, QRectF, QPointF, pyqtSignal, QThread, pyqtSlot, QSize, QTimer, QUrl
-from PyQt6.QtGui import QImage, QPixmap, QBrush, QColor, QFont, QKeyEvent
+from PyQt6.QtCore import Qt, pyqtSignal, QThread, pyqtSlot, QTimer, QUrl
+from PyQt6.QtGui import QImage, QPixmap, QBrush, QColor, QFont, QIcon
 from PyQt6.QtMultimedia import QMediaPlayer, QAudioOutput
 from PyQt6.QtMultimediaWidgets import QVideoWidget
-from scenedetect import detect, ContentDetector
+from scenedetect import detect, ContentDetector  # type: ignore
 import logging
 
 # Suppress VideoPlayer debug output
@@ -386,6 +385,7 @@ class VideoShotDetectorTool(QMainWindow):
 
     def __init__(self):
         super().__init__()
+        self.setWindowIcon(QIcon('assets/icon.png'))
         self.shots = []
         self.video_path = None
         self.csv_path = None
@@ -395,7 +395,7 @@ class VideoShotDetectorTool(QMainWindow):
         self.initUI()
 
     def initUI(self):
-        self.setWindowTitle('Video Shot Detector & Frame Viewer')
+        self.setWindowTitle('Annotation Tool')
         self.setGeometry(0, 0, 1920, 1080)
         self.setStyleSheet(DARK_MODE_STYLESHEET)
 
